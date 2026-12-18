@@ -1,0 +1,5 @@
+#include "Base.xcconfig"
+// Replace before running. The `/$()/` trick keeps "//" from starting an xcconfig comment.
+KINARI_API_URL = http:/$()/localhost:8080
+KINARI_SUPABASE_URL = http:/$()/localhost:54321
+KINARI_SUPABASE_ANON_KEY = REPLACE_WITH_LOCAL_ANON_KEY

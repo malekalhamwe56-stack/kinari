@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "O Kinari usa a câmera para gravar seu vídeo de apresentação.";
+"NSMicrophoneUsageDescription" = "O Kinari usa o microfone para gravar o som do seu vídeo de apresentação.";
+"NSPhotoLibraryUsageDescription" = "Escolha fotos e vídeos para o seu perfil. Somente os escolhidos são enviados.";
+"NSLocationWhenInUseUsageDescription" = "O Kinari usa sua localização aproximada para mostrar pessoas por perto. Sua localização exata nunca é exibida a outras pessoas.";

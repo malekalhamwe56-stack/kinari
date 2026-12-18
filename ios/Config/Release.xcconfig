@@ -1,0 +1,5 @@
+#include "Base.xcconfig"
+// Filled in by CI from environment-specific, non-secret settings. The build fails at launch (config error screen) if left empty.
+KINARI_API_URL =
+KINARI_SUPABASE_URL =
+KINARI_SUPABASE_ANON_KEY =

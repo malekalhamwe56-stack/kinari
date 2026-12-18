@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Defence in depth. The host MUST also send the same policy as an HTTP header plus frame-ancestors 'none' (docs/DEPLOYMENT.md). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https: http://localhost:* data:; media-src https: http://localhost:*; connect-src https: http://localhost:*; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Kinari staff console</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><strong>Kinari staff console</strong><span id="who"></span><button id="signout" hidden>Sign out</button></header>
+  <main id="app"></main>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

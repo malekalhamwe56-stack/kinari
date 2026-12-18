@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Kinari gebruikt de camera om je video-introductie op te nemen.";
+"NSMicrophoneUsageDescription" = "Kinari gebruikt de microfoon om geluid op te nemen in je video-introductie.";
+"NSPhotoLibraryUsageDescription" = "Kies foto’s en video’s voor je profiel. Alleen wat je kiest wordt geüpload.";
+"NSLocationWhenInUseUsageDescription" = "Kinari gebruikt je geschatte locatie om mensen in de buurt te tonen. Je exacte locatie wordt nooit aan anderen getoond.";

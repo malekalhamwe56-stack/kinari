@@ -1,0 +1,67 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_ADMIN_URL: postgresql://postgres:postgres@localhost:5432/postgres
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: backend/package-lock.json }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg postgresql-client
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm audit --omit=dev --audit-level=high
+  ios:
+    # macOS runner. FIRST real compile of the iOS code: see docs/STATUS.md. On failure, the error lines are copied to the run summary.
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with: { xcode-version: latest-stable }
+      - name: KinariKit build
+        run: |
+          set -o pipefail
+          swift build --package-path ios/KinariKit 2>&1 | tee "$RUNNER_TEMP/kit-build.log"
+      - name: KinariKit tests
+        run: |
+          set -o pipefail
+          swift test --package-path ios/KinariKit 2>&1 | tee "$RUNNER_TEMP/kit-test.log"
+      - name: Generate Xcode project
+        run: brew install xcodegen && cd ios && xcodegen generate
+      - name: Build app (simulator, unsigned)
+        run: |
+          set -o pipefail
+          cd ios
+          xcodebuild build -project Kinari.xcodeproj -scheme KinariApp -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/app-build.log"
+      - name: App unit tests (simulator)
+        run: |
+          set -o pipefail
+          cd ios
+          SIM=$(xcrun simctl list devices available iPhone | grep -m1 -oE 'iPhone [^(]+' | sed 's/ *$//')
+          echo "simulator: $SIM"
+          xcodebuild test -project Kinari.xcodeproj -scheme KinariApp -configuration Debug \
+            -destination "platform=iOS Simulator,name=$SIM" CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/app-test.log"
+      - name: Summarize errors
+        if: failure()
+        run: |
+          {
+            echo "### Compiler / test errors (first 60)"
+            echo '```'
+            cat "$RUNNER_TEMP"/*.log 2>/dev/null | grep -E "error:|error •|Fatal error|failed|XCTAssert" | sort -u | head -60
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: ios-logs, path: "${{ runner.temp }}/*.log" }

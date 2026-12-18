@@ -1,0 +1,15 @@
+:root { --bg:#fbf6ee; --ink:#1e1b2e; --muted:#5e5870; --brand:#c2431f; --card:#fff; --line:#e4dccf; --ok:#2f6b4b; --bad:#b3261e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1a1726; --ink:#f4effa; --muted:#a59fb8; --brand:#ff8a63; --card:#252136; --line:#3a3552; --ok:#7fd1a0; --bad:#ff8c85; } }
+* { box-sizing: border-box; } body { margin:0; font:16px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+header { display:flex; gap:1rem; align-items:center; padding:.75rem 1rem; border-bottom:1px solid var(--line); } header #who { color:var(--muted); margin-left:auto; }
+main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+nav { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem; } nav button[aria-current="page"] { background:var(--brand); color:var(--bg); }
+button, input, select, textarea { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.5rem .75rem; min-height:44px; }
+button { cursor:pointer; } button.primary { background:var(--brand); color:var(--bg); border-color:var(--brand); } button.danger { border-color:var(--bad); color:var(--bad); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid var(--brand); outline-offset:2px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1rem; margin-bottom:.75rem; }
+.row { display:flex; gap:.75rem; flex-wrap:wrap; align-items:center; } .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:.75rem; }
+.muted { color:var(--muted); } .err { color:var(--bad); } .ok { color:var(--ok); } .tile b { font-size:1.8rem; display:block; }
+table { width:100%; border-collapse:collapse; } th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; } code { word-break:break-all; }
+img, video { max-width:100%; border-radius:8px; } .msg { padding:.4rem .6rem; border-radius:8px; background:var(--bg); margin:.25rem 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+input.pct { width: 6rem; }

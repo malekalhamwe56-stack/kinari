@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "يستخدم التطبيق الكاميرا لتسجيل فيديو التعريف الخاص بك.";
+"NSMicrophoneUsageDescription" = "يستخدم التطبيق الميكروفون لتسجيل الصوت في فيديو التعريف.";
+"NSPhotoLibraryUsageDescription" = "اختر صورًا وفيديوهات لملفك الشخصي. لا يُرفع إلا ما تختاره.";
+"NSLocationWhenInUseUsageDescription" = "يستخدم التطبيق موقعك التقريبي لعرض أشخاص بالقرب منك. لا يُعرض موقعك الدقيق للآخرين أبدًا.";

@@ -1,0 +1,8 @@
+// Public configuration only. NEVER put service-role keys, payment secrets or AI provider keys here or anywhere in the app.
+// The Supabase *anon* key is public by design (it is protected by Row Level Security) but is still injected per environment.
+PRODUCT_BUNDLE_IDENTIFIER = app.kinari.ios
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+TARGETED_DEVICE_FAMILY = 1
+SWIFT_VERSION = 5.10

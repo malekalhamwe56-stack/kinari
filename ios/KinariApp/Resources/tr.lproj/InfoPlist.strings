@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Kinari, tanıtım videonu çekmek için kamerayı kullanır.";
+"NSMicrophoneUsageDescription" = "Kinari, tanıtım videonun sesini kaydetmek için mikrofonu kullanır.";
+"NSPhotoLibraryUsageDescription" = "Profilin için fotoğraf ve video seç. Yalnızca seçtiklerin yüklenir.";
+"NSLocationWhenInUseUsageDescription" = "Kinari, yakınındaki kişileri göstermek için yaklaşık konumunu kullanır. Tam konumun başkalarına asla gösterilmez.";

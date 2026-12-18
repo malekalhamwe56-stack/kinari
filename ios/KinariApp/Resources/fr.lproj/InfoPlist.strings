@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Kinari utilise la caméra pour enregistrer votre vidéo de présentation.";
+"NSMicrophoneUsageDescription" = "Kinari utilise le micro pour enregistrer le son de votre vidéo de présentation.";
+"NSPhotoLibraryUsageDescription" = "Choisissez des photos et vidéos pour votre profil. Seuls ceux que vous choisissez sont envoyés.";
+"NSLocationWhenInUseUsageDescription" = "Kinari utilise votre position approximative pour afficher des personnes proches. Votre position exacte n’est jamais montrée aux autres.";
