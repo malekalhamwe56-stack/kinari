@@ -1,5 +1,6 @@
 name: ci
 on: [push, pull_request]
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
 jobs:
   backend:
     runs-on: ubuntu-24.04
@@ -62,6 +63,8 @@ jobs:
             cat "$RUNNER_TEMP"/*.log 2>/dev/null | grep -E "error:|error •|Fatal error|failed|XCTAssert" | sort -u | head -60
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          # also publish the first errors as annotations (readable through the checks API without log access)
+          cat "$RUNNER_TEMP"/*.log 2>/dev/null | grep -E "error:|Fatal error|XCTAssert" | sort -u | head -10 | cut -c1-480 | sed 's/%/%25/g' | while IFS= read -r line; do echo "::error title=iOS build::$line"; done
       - uses: actions/upload-artifact@v4
         if: failure()
         with: { name: ios-logs, path: "${{ runner.temp }}/*.log" }
