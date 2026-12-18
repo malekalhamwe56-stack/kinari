@@ -1,11 +1,11 @@
 # App Store release checklist
 
 This is a work list, not a claim of approval or compliance. Apple's guidelines change; re-read the current App Review Guidelines
-before submitting. **The iOS code has never been compiled**, so step 1 gates everything else.
+before submitting. The iOS code builds for the simulator on CI and its unit tests pass, but **it has never been launched**, so step 1 still gates everything else.
 
 ## 1. Make it build (blocking)
 - [ ] macOS with Xcode 15.3+; `brew install xcodegen`; `cd ios && swift test --package-path KinariKit && xcodegen generate`.
-- [ ] Fix compile errors and failing tests. Expect a first pass of fixes: nothing in `ios/` has been compiled or run.
+- [x] Simulator build and unit tests pass on a GitHub macOS runner. Archive/signing for a device has not run yet.
 - [ ] Run `KinariAppTests` and an on-device smoke test: sign-in, onboarding, discovery, match, chat, paywall (sandbox), delete account.
 - [ ] Fill the public values in `ios/Config/*.xcconfig` (API URL, Supabase URL, anon key). Release values are intentionally empty.
 - [ ] Bundle id `app.kinari.ios` and the name "Kinari" are **working values**. Clear the trademark/name, domain (`kinari.app`

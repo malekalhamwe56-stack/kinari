@@ -1,5 +1,5 @@
 # XcodeGen spec. Generate the Xcode project with:  brew install xcodegen && cd ios && xcodegen generate
-# UNVERIFIED: no Xcode was available when this was written; the generated project has never been opened or built.
+# Generated project builds for the simulator on CI (macOS runner). Release archive/signing has never been run.
 name: Kinari
 options:
   bundleIdPrefix: app.kinari

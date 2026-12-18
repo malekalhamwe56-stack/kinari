@@ -6,7 +6,7 @@ role-based admin dashboard.
 
 > **Read [docs/STATUS.md](docs/STATUS.md) first.** It lists exactly what was built, what was tested and what was *not*.
 > In short: the backend and admin dashboard are tested against a real Postgres (and the admin against a real browser);
-> **the iOS code has never been compiled** (it was written without Swift/Xcode available) and **no external service
+> the iOS code compiles and passes its unit tests on a GitHub macOS runner but **has never been launched on a simulator or device**, and **no external service
 > (AI provider, ID verification, Supabase hosted, APNs, LiveKit, App Store) has been verified.**
 
 ## Layout
@@ -62,20 +62,19 @@ npm run build --prefix backend && python3 admin/e2e/run.py   # last run here: 21
 To use the dashboard by hand: `cp admin/config.example.js admin/config.js`, fill in public values, serve `admin/` statically,
 and set `ADMIN_ORIGIN` on the API to that exact origin.
 
-## Run the iOS app (UNVERIFIED — never compiled)
+## Run the iOS app (compiles on CI; never launched)
 
 Requirements: macOS with Xcode 15.3+ (Swift 5.10, iOS 17 SDK), `brew install xcodegen`.
 
 ```bash
 cd ios
-swift test --package-path KinariKit     # KinariKit tests (written, never run)
-xcodegen generate                       # creates Kinari.xcodeproj from project.yml (never run)
+swift test --package-path KinariKit     # KinariKit tests (green on CI)
+xcodegen generate                       # creates Kinari.xcodeproj from project.yml (works on CI)
 open Kinari.xcodeproj
 ```
 
 Set the public values in `ios/Config/*.xcconfig` (API URL, Supabase URL and anon key; the Release values are intentionally
-empty). Expect to fix compile errors on the first build: the code has only been checked by reading and by brace/key
-consistency scripts. Report or fix them before trusting anything about the app.
+empty). The code builds for the simulator on CI, but nobody has used the app yet: expect layout, flow and runtime bugs on first launch.
 
 ## Deploy and publish
 - Backend, database, admin, secrets and third-party setup: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)

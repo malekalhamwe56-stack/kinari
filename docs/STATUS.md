@@ -9,26 +9,27 @@ explicitly marked otherwise. Working brand "Kinari" is **not** cleared for trade
 |---|---|
 | Backend API, database, workers | **Built and tested** against a real Postgres 16 + PostGIS and real ffmpeg: 12 test files, **150 tests passing**, `tsc --strict` clean, production build succeeds |
 | Admin dashboard | **Built and browser-tested**: 21/21 checks with real Chrome against the real built backend (only the Supabase OTP call is stubbed) |
-| iOS app and Swift package | **Written but NEVER COMPILED OR RUN.** No Swift toolchain or Xcode was available. 41 Swift tests exist and have never executed |
+| iOS app and Swift package | **Compiles and its tests pass on a GitHub macOS runner** (CI run on commit `1ff5f6b`: KinariKit build + tests, XcodeGen, unsigned simulator build of the app, app unit tests all green). **Never launched on a simulator or device, no screen has been looked at, and archive/signing/TestFlight upload have never run** |
 | External services | **None verified** (see section 3) |
 | Legal, trademark, translation, load, security review | **None done** |
 
-The spec requires "the final project must compile successfully". For the backend and admin that is demonstrated; **for iOS it is
-unproven and should be assumed to need a round of compile fixes on a Mac.** Static checks that were run on the Swift code
-(balanced brackets, every localization key referenced exists) are not a compile.
+The spec requires "the final project must compile successfully". Backend, admin and iOS (simulator build) now compile on CI.
+The first macOS run found real problems (an illegal default argument, actor-isolation errors in tests, and a logic bug where a background
+prefetch erased a swipe error), all fixed. **That is a compile and unit-test result, not a usability result:** nobody has run the app, and
+the code path to TestFlight (signing, archive, upload) has not been exercised.
 
 ## 1. Deliverables A–O
 
 | | Deliverable | State | Where |
 |---|---|---|---|
-| A | Native iOS source | Written, **uncompiled, unrun**. SwiftUI app + `KinariKit` package: welcome/Apple+OTP sign-in, 14-step onboarding, discovery with swipe + VoiceOver actions, matches, chat with AI-assist sheet (draft only), paywall (StoreKit 2), profile/settings, report/block, verification and video-intro screens, 9-language catalog, SSE client. **No call UI.** Placeholder app icon | `ios/` |
+| A | Native iOS source | Written; **compiles for the simulator and its unit tests pass on CI; never run on a device**. SwiftUI app + `KinariKit` package: welcome/Apple+OTP sign-in, 14-step onboarding, discovery with swipe + VoiceOver actions, matches, chat with AI-assist sheet (draft only), paywall (StoreKit 2), profile/settings, report/block, verification and video-intro screens, 9-language catalog, SSE client. **No call UI.** Placeholder app icon | `ios/` |
 | B | Backend | **Done and tested**: 83 routes (docs/API.md), RLS-backed messaging, discovery/ranking, compat engine, AI gateway, verification webhooks, video pipeline, StoreKit/Apple verification, push worker, LiveKit token minting, privacy export/delete, staff RBAC, SSE realtime | `backend/` |
 | C | DB schema and migrations | **Done**: 11 migrations, 50+ tables, RLS forced everywhere, SECURITY DEFINER functions, hash-chained audit log. Applied and tested on plain Postgres 16 with a dev auth shim; **not run on a Supabase project** | `supabase/` |
 | D | AI matchmaking | **Done and tested** at service/DB level: deterministic explainable engine `kinari-compat-1.0.0`, consent-gated personality data, calibration, ranking-input pin test. AI providers (Anthropic/OpenAI) **never called for real** | `backend/src/compat`, `ai`, `assistant` |
 | E | Real-time messaging | **Backend tested**: Postgres NOTIFY → SSE, id-only events, 5-stream cap, reconnect after killed connection. **iOS client untested**; chat polls as a fallback. No typing indicators over SSE; not load-tested | `backend/src/realtime`, `ios/…/Realtime.swift` |
 | F | Subscriptions and payments | Backend verification of Apple JWS chains and notification handling **tested with a synthetic chain only**. App-side StoreKit 2 code **uncompiled**. Never run against Apple/sandbox | `backend/src/billing`, `ios/…/StoreManager.swift` |
 | G | Admin dashboard | **Done and browser-tested**: cases, appeals, photos, videos (audited playback), verification queue, support lookup, metrics, flags, audit log. Not covered by the browser run: photo/video review UI, support lookup, appeals UI (no seeded media/appeals) | `admin/` |
-| H | Automated test suite | Backend 150 tests + admin E2E: **run and passing**. 41 Swift tests: **never run** | `backend/test`, `admin/e2e`, `ios/*Tests` |
+| H | Automated test suite | Backend 150 tests (also green on a clean GitHub runner) + admin E2E: **run and passing**. Swift tests (KinariKit + app): **pass on CI**; no UI tests exist | `backend/test`, `admin/e2e`, `ios/*Tests` |
 | I | Security documentation | Written (threat table, secrets, not-done list). **No external review or pen test** | `docs/SECURITY.md` |
 | J | Deployment scripts/config | `migrate.sh`, Dockerfile, compose, CI workflow (backend + macOS iOS jobs), `testflight.yml`. **Docker and every GitHub workflow never executed.** Local non-container run verified | `infra/`, `backend/Dockerfile`, `.github/` |
 | K | Environment variable template | **Done**, and `loadConfig` validation is tested | `backend/.env.example`, docs/DEPLOYMENT.md |
@@ -94,7 +95,8 @@ None of these has been run through the iOS app or against a real third-party ser
 - Backend: `cd backend && TEST_ADMIN_URL=… npx vitest run` → 12 files, 150 tests passed; `npm run typecheck` and `npm run build` clean.
 - Admin: `npm run build --prefix backend && python3 admin/e2e/run.py` → 21/21 checks passed (system Chrome via Playwright).
 - Local-run path: the README steps were followed literally in a scratch copy (copy `.env.example`, set three secrets, migrate, `npm run dev`, mint a token, `GET /v1/me` → 200). That found and fixed one real bug (empty `FOO=` lines in `.env` crashed config loading).
-- Swift: only static scripts (bracket balance, localization-key existence) and a Python re-implementation of the localization consistency checks. **No Swift was compiled or run.**
-- Not executed at any point: Docker builds, GitHub Actions, XcodeGen, `swift build`/`swift test`, any request to a third-party service.
+- Swift: GitHub Actions macOS runner (`.github/workflows/ci.yml`): `swift build/test` for KinariKit, `xcodegen generate`, unsigned simulator `xcodebuild build` and `xcodebuild test` for the app. Step results were read through the GitHub API; the full logs were not read.
+- Backend on CI: typecheck, all tests against a PostGIS service, and `npm audit` (which found a high-severity zod advisory; fixed by upgrading to zod 4.6.7).
+- Not executed at any point: Docker builds, the TestFlight workflow, archive/signing/upload, any run of the app on a simulator or device, any request to a third-party service.
 
 No git commits have been made.

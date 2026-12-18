@@ -1,6 +1,5 @@
 // swift-tools-version: 5.10
-// UNVERIFIED: this package was written without a Swift toolchain (the authoring environment is Linux without Xcode).
-// It has never been compiled or run. Build and test it on macOS/Xcode 16+ first: see docs/STATUS.md.
+// Written without a Swift toolchain; first compiled and tested on a GitHub macOS runner (see docs/STATUS.md). Never run on a device.
 import PackageDescription
 
 let package = Package(
