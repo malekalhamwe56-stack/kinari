@@ -21,7 +21,10 @@ public final class DiscoveryViewModel {
 
     public var current: DiscoveryCard? { deck.first }
 
-    public func loadIfNeeded() async { if deck.isEmpty && !exhausted { await refill() } }
+    public func loadIfNeeded() async { if deck.isEmpty && !exhausted { errorKey = nil; await refill() } }
+
+    /// Explicit user retry after a failed load: clears the old error first.
+    public func retry() async { errorKey = nil; await refill() }
 
     public func refill() async {
         guard !isLoading else { return }
@@ -31,7 +34,7 @@ public final class DiscoveryViewModel {
             let fresh = page.cards.filter { seen.insert($0.id).inserted }          // never show the same person twice in a session
             deck.append(contentsOf: fresh)
             exhausted = fresh.isEmpty && deck.isEmpty
-            errorKey = nil
+            // A successful (pre)fetch must NOT clear errorKey: it may be the reason a swipe was just refused.
         } catch let e as APIError { errorKey = e.messageKey }
         catch { errorKey = .errorGeneric }
     }

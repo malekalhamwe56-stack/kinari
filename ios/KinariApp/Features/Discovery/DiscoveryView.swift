@@ -72,7 +72,7 @@ struct DiscoveryView: View {
         VStack(spacing: Spacing.m) {
             Image(systemName: "sparkles").font(.system(size: 44)).foregroundStyle(Palette.accent).accessibilityHidden(true)
             Text(loc.t(.discoverEmpty)).font(Typo.title).multilineTextAlignment(.center)
-            SecondaryButton(title: loc.t(.commonRetry)) { Task { await vm.refill() } }
+            SecondaryButton(title: loc.t(.commonRetry)) { Task { await vm.retry() } }
         }.padding()
     }
 }
