@@ -76,7 +76,7 @@ final class AppModel {
     }
 
     /// kinari://chat/<conversationId> or https://kinari.app/chat/<conversationId>. Anything else is ignored.
-    static func conversationID(from url: URL) -> UUID? {
+    nonisolated static func conversationID(from url: URL) -> UUID? {
         var parts = url.pathComponents.filter { $0 != "/" }
         if url.scheme == "kinari", let host = url.host { parts.insert(host, at: 0) }          // kinari://chat/<id> puts "chat" in the host
         guard url.scheme == "kinari" || (url.scheme == "https" && url.host == "kinari.app"),

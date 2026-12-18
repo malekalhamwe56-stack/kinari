@@ -64,10 +64,10 @@ struct WelcomeView: View {
         catch let e as APIError { errorKey = e.messageKey } catch { errorKey = .errorGeneric }
     }
 
-    static func randomNonce(length: Int = 32) -> String {
+    nonisolated static func randomNonce(length: Int = 32) -> String {
         var bytes = [UInt8](repeating: 0, count: length)
         precondition(SecRandomCopyBytes(kSecRandomDefault, length, &bytes) == errSecSuccess)
         return bytes.map { String(format: "%02x", $0) }.joined()
     }
-    static func sha256(_ s: String) -> String { SHA256.hash(data: Data(s.utf8)).map { String(format: "%02x", $0) }.joined() }
+    nonisolated static func sha256(_ s: String) -> String { SHA256.hash(data: Data(s.utf8)).map { String(format: "%02x", $0) }.joined() }
 }
