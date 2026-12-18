@@ -108,7 +108,10 @@ def main():
         audit = page.inner_text("main"); check("audit log shows report, evidence viewing and the moderator's decision", all(a in audit for a in ("report_created", "case_viewed", "case_decided")), audit[:300])
         page.click("text=Verify chain integrity"); page.wait_for_selector("text=Hash chain intact", timeout=5000); check("audit hash chain verifies", True)
         page.click("nav >> text=Metrics"); page.wait_for_selector("text=Active users"); check("metrics tiles render", page.locator(".tile").count() == 5, page.locator(".tile").count())
-        page.click("nav >> text=Feature flags"); page.wait_for_selector("text=Feature flags"); check("feature flags list renders", page.locator("input[type=checkbox]").count() > 0)
+        page.click("nav >> text=Feature flags")
+        try: page.wait_for_selector("input[type=checkbox]", timeout=8000)   # the list is fetched after the tab opens: wait for it, do not race it
+        except Exception: pass
+        check("feature flags list renders", page.locator("input[type=checkbox]").count() > 0, page.inner_text("main")[:200])
         page.click("text=Sign out"); check("sign-out returns to login", page.locator("input[type=email]").count() == 1)
         page.context.close()
 
