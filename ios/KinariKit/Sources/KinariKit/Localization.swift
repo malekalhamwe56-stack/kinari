@@ -27,7 +27,10 @@ public struct Localizer: @unchecked Sendable {
     public let language: AppLanguage
     private let bundle: Bundle
 
-    public init(language: AppLanguage, bundle: Bundle = .module) {
+    /// Production entry point. (A default argument of `.module` is not allowed: `Bundle.module` is internal to the package.)
+    public init(language: AppLanguage) { self.init(language: language, bundle: .module) }
+
+    public init(language: AppLanguage, bundle: Bundle) {
         self.language = language
         if let path = bundle.path(forResource: language.rawValue, ofType: "lproj"), let b = Bundle(path: path) { self.bundle = b }
         else { self.bundle = bundle }
